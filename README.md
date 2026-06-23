@@ -51,12 +51,10 @@ This repository preserves the complete engineering workflow of the project, incl
 
 ## License
 
-This project is distributed under the:
+Copyright 2025 Yixuan Huang
 
-ACADEMIC ATTRIBUTION AND RESTRICTED USE LICENSE  
-Version 1.0.0
-
-See the `LICENSE` file for full license terms.
+This project is licensed under the Apache License, Version 2.0.
+See the [LICENSE](LICENSE) file for details.
 
 ## Attribution
 
