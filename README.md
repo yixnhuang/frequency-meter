@@ -1,68 +1,103 @@
 # Pocket Frequency Meter
 
-A compact embedded system project developed for the Engineering Training course. This repository contains the complete hardware design, enclosure design, and embedded software implementation for a portable pocket-sized frequency meter.
+A portable frequency-measurement device built around an 8051-compatible
+microcontroller. The project combines C51 firmware, signal-counting logic,
+four-digit display output, circuit design, simulation, and PCB layout in one
+compact embedded system.
 
-The project was independently designed and implemented by Yixuan Huang for academic and educational purposes.
+[![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Status](https://img.shields.io/badge/Status-Complete-success.svg)](#project-status)
+[![Firmware](https://img.shields.io/badge/Firmware-C51-informational.svg)](#firmware)
+[![MCU](https://img.shields.io/badge/MCU-8051-orange.svg)](#hardware)
+[![Design](https://img.shields.io/badge/Design-PCB%20%2B%20Simulation-blueviolet.svg)](#project-structure)
 
-## Academic Notice
+## Overview
 
-This repository is released for:
+Pocket Frequency Meter is a complete embedded measurement project spanning
+firmware and physical product design. An external pulse source is counted with
+Timer 0, a one-second measurement gate is generated with Timer 2, and the
+calculated frequency is refreshed on a multiplexed four-digit seven-segment
+display.
 
-- personal learning,
-- academic reference,
-- non-commercial educational use.
-
-Unauthorized plagiarism, redistribution without attribution, removal of authorship information, or submission of this project as original work by others is strictly prohibited.
-
-Any use, modification, reference, or redistribution of this project or its derivative works must retain clear attribution to the original author.
-
-## Project Overview
-
-The Pocket Frequency Meter is designed as a portable electronic measurement device capable of frequency detection and display. The project integrates:
-
-- embedded software development,
-- hardware circuit design,
-- portable enclosure and structural design,
-- signal acquisition and processing,
-- frequency measurement and visualization.
-
-This repository preserves the complete engineering workflow of the project, including software, hardware-related materials, and product-oriented structural design resources.
-
-## Repository Contents
-
-- Embedded software source code
-- Hardware design files and schematics
-- Structural and enclosure design resources
-- Project documentation and related materials
+The repository also preserves the schematic, PCB, and circuit-simulation sources
+required to understand the engineering workflow.
 
 ## Features
 
-- Portable pocket-sized frequency meter design
-- Embedded real-time frequency measurement
-- Hardware-software integrated implementation
-- Compact enclosure and external structure design
-- Educational embedded systems engineering workflow
+- External pulse counting with a 16-bit timer and overflow tracking.
+- One-second measurement interval derived from a periodic timer interrupt.
+- Four-digit multiplexed seven-segment display.
+- Integrated schematic, PCB, simulation, and firmware design.
+- Compact design intended for portable measurement demonstrations.
+
+## Hardware
+
+- 8051-compatible MCU using the `REGX52.H` device definitions.
+- Four-digit common-cathode seven-segment display.
+- External signal input connected to the timer counter.
+- 12 MHz oscillator assumed by the firmware timing configuration.
+
+## Firmware
+
+The firmware is implemented in C51 and located at:
+
+```text
+software/main.c
+```
+
+It uses:
+
+- Timer 0 as the external event counter;
+- Timer 2 to define the measurement window;
+- interrupt-driven overflow accumulation;
+- multiplexed display refresh in the main loop.
+
+## Requirements
+
+- Keil µVision with C51 support
+- Compatible 8051 target or simulator
+- Proteus or a compatible circuit-simulation environment
+- Altium Designer or compatible tools for the hardware design sources
+
+Exact tool compatibility depends on support for the included native project
+formats.
+
+## Project Structure
+
+```text
+.
+├── hardware/
+│   ├── pcb/
+│   ├── schematics/
+│   └── simulation/
+├── software/
+│   ├── Project.uvproj
+│   ├── Project.uvopt
+│   └── main.c
+├── LICENSE
+└── README.md
+```
 
 ## Usage
 
-1. Review the hardware and structural design files for system architecture.
-2. Build or flash the embedded software according to the project configuration.
-3. Use the project for educational study, embedded systems learning, and academic reference purposes.
+1. Open the firmware project in Keil µVision.
+2. Review the target oscillator and MCU configuration.
+3. Build and flash the firmware, or load the result into the circuit simulator.
+4. Apply a pulse signal to the configured counter input.
+5. Read the measured frequency from the four-digit display.
+
+## Project Status
+
+Complete. The repository is retained as a finished embedded-systems and product
+design project rather than an actively developed measurement instrument.
 
 ## License
 
 Copyright 2025 Yixuan Huang
 
-This project is licensed under the MIT License.
-See the [LICENSE](LICENSE) file for details.
+Distributed under the [MIT License](LICENSE).
 
-## Attribution
+## Contact
 
-If you use, modify, reference, or redistribute this project or any substantial portion of it, you must provide clear attribution:
-
-> Based on work by Yixuan Huang
-
-## Author
-
-Yixuan Huang  
-Email: `yixnhuang@gmail.com`
+- Website: [yixuanhuang.com](https://yixuanhuang.com)
+- Email: [yixnhuang@gmail.com](mailto:yixnhuang@gmail.com)
