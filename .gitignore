@@ -1,0 +1,21 @@
+# Keil build output
+software/Listings/
+software/Objects/
+*.m51
+*.lst
+*.obj
+*.hex
+*.lnp
+*.build_log.htm
+
+# Keil user-specific state
+*.uvgui*
+*.uvguix.*
+
+# Local and operating-system files
+.idea/
+.vscode/
+*.bak
+*.tmp
+.DS_Store
+Thumbs.db
