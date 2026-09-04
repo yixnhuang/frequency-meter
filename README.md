@@ -1,106 +1,88 @@
 # Pocket Frequency Meter
 
-A portable frequency-measurement device built around an 8051-compatible
-microcontroller. The project combines C51 firmware, signal-counting logic,
-four-digit display output, circuit design, simulation, and PCB layout in one
-compact embedded system.
+A four-digit frequency counter built on an 8051-compatible microcontroller.
+The repository holds the complete project: C51 firmware, the Proteus circuit
+simulation, the Altium schematic, and the PCB layout.
 
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Status](https://img.shields.io/badge/Status-Complete-success.svg)](#project-status)
-[![Firmware](https://img.shields.io/badge/Firmware-C51-informational.svg)](#firmware)
-[![MCU](https://img.shields.io/badge/MCU-8051-orange.svg)](#hardware)
-[![Design](https://img.shields.io/badge/Design-PCB%20%2B%20Simulation-blueviolet.svg)](#project-structure)
+[![Firmware](https://img.shields.io/badge/Firmware-C51-informational.svg)](#documentation)
+[![MCU](https://img.shields.io/badge/MCU-STC89C52RC-orange.svg)](#documentation)
+[![Design](https://img.shields.io/badge/Design-Schematic%20%2B%20PCB%20%2B%20Sim-blueviolet.svg)](#repository-layout)
 
 ## Overview
 
-Pocket Frequency Meter is a complete embedded measurement project spanning
-firmware and physical product design. An external pulse source is counted with
-Timer 0, a one-second measurement gate is generated with Timer 2, and the
-calculated frequency is refreshed on a multiplexed four-digit seven-segment
-display.
+The instrument implements the classic **direct-count** method: count the rising
+edges of the input signal for a fixed gate of one second, and the count *is* the
+frequency in hertz.
 
-The repository also preserves the schematic, PCB, and circuit-simulation sources
-required to understand the engineering workflow.
+Two hardware timers divide the work. Timer 0 runs as an external event counter
+in 16-bit mode, with an interrupt on each overflow so counts beyond 65,535 keep
+accumulating. Timer 2 runs in auto-reload mode and interrupts every
+62.5 ms; sixteen of those interrupts close the one-second gate, at which point
+the counter is read, converted, and reset. The main loop does nothing but refresh
+the multiplexed display.
 
-## Features
+The whole firmware is 120 lines: the measurement principle is visible on one
+screen.
 
-- External pulse counting with a 16-bit timer and overflow tracking.
-- One-second measurement interval derived from a periodic timer interrupt.
-- Four-digit multiplexed seven-segment display.
-- Integrated schematic, PCB, simulation, and firmware design.
-- Compact design intended for portable measurement demonstrations.
-
-## Hardware
-
-- 8051-compatible MCU using the `REGX52.H` device definitions.
-- Four-digit common-cathode seven-segment display.
-- External signal input connected to the timer counter.
-- 12 MHz oscillator assumed by the firmware timing configuration.
-
-## Firmware
-
-The firmware is implemented in C51 and located at:
-
-```text
-software/main.c
-```
-
-It uses:
-
-- Timer 0 as the external event counter;
-- Timer 2 to define the measurement window;
-- interrupt-driven overflow accumulation;
-- multiplexed display refresh in the main loop.
-
-## Requirements
-
-- Keil µVision with C51 support
-- Compatible 8051 target or simulator
-- Proteus or a compatible circuit-simulation environment
-- Altium Designer or compatible tools for the hardware design sources
-
-Exact tool compatibility depends on support for the included native project
-formats.
-
-## Project Structure
+## Repository layout
 
 ```text
 .
-├── hardware/
-│   ├── pcb/
-│   ├── schematics/
-│   └── simulation/
 ├── software/
-│   ├── Project.uvproj
-│   ├── Project.uvopt
-│   └── main.c
+│   ├── main.c            # the entire firmware
+│   ├── Project.uvproj    # Keil µVision project
+│   └── Project.uvopt     # Keil µVision workspace options
+├── hardware/
+│   ├── schematics/freq-meter.schdoc   # Altium schematic
+│   ├── pcb/PCB.pcbdoc                 # Altium PCB layout
+│   └── simulation/freq-meter.pdsprj   # Proteus simulation project
 ├── LICENSE
 └── README.md
 ```
 
-## Usage
+## Requirements
 
-1. Open the firmware project in Keil µVision.
-2. Review the target oscillator and MCU configuration.
-3. Build and flash the firmware, or load the result into the circuit simulator.
-4. Apply a pulse signal to the configured counter input.
-5. Read the measured frequency from the four-digit display.
+- **Keil µVision** with the C51 toolchain, to build `software/main.c`.
+- **Proteus** 8 or later, to open `hardware/simulation/freq-meter.pdsprj` and
+  run the design without hardware.
+- **Altium Designer**, to open the `.schdoc` and `.pcbdoc` sources.
+- An 8051-compatible target with **Timer 2** — the firmware needs `RCAP2H`,
+  `RCAP2L` and interrupt vector 5, so a plain 8051/8031 without Timer 2 will not
+  do. The device header is `REGX52.H` (STC89C52 / AT89S52 class).
+- An **11.0592 MHz** crystal, which the schematic fits and the Timer 2 reload
+  constant is derived from. On a 12 MHz board, set the reload to `65536-62500`.
+
+## Quick start
+
+1. Open `software/Project.uvproj` in Keil µVision.
+2. Confirm the target device and that the crystal is 11.0592 MHz.
+3. Build. Flash the hex to the target, **or** open the Proteus project and point
+   its MCU at the generated hex to run the whole thing in simulation.
+4. Apply a logic-level square wave to the Timer 0 counter input (P3.4 / T0).
+5. Read the frequency from the four-digit display.
+
+## Timebase
+
+The Timer 2 reload is **57,600** machine cycles. At 11.0592 MHz that is
+62.500 ms exactly, with no rounding, so sixteen ticks close a one-second gate
+and the count is the frequency in hertz.
+
+The display is four digits, so the instrument reads up to 9,999 Hz.
 
 ## Project Status
 
-Complete. The repository is retained as a finished embedded-systems and product
-design project rather than an actively developed measurement instrument.
+Complete. A finished embedded project covering firmware through PCB.
 
 ## License
 
 Copyright 2025 Yixuan Huang
 
-Distributed under the [MIT License](LICENSE).
+Distributed under the [MIT License](LICENSE). The Keil, Proteus and Altium file
+formats are their vendors'; opening the design sources requires those tools.
 
 ## Contact
-
-For questions or collaboration, use the contact details below or consult the
-website for the latest information.
 
 - Website: [yixuanhuang.com](https://yixuanhuang.com)
 - Email: [yixnhuang@gmail.com](mailto:yixnhuang@gmail.com)
