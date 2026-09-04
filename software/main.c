@@ -51,9 +51,13 @@ void timer_init(void)
     TR0 = 1;      // Start Timer 0
     ET0 = 1;      // Enable the Timer 0 interrupt
 
-    // Use Timer 2 to generate a one-second measurement window
-    RCAP2H = (65536-62500)/256; // 62.5 ms per interval at 12 MHz
-    RCAP2L = (65536-62500)%256;
+    // Use Timer 2 to generate a one-second measurement window.
+    // The board is fitted with an 11.0592 MHz crystal, so one machine cycle is
+    // 12 / 11 059 200 s and 57 600 cycles are exactly 62.5 ms. Sixteen of those
+    // make an exact one-second gate. (62 500 cycles would be correct only at
+    // 12 MHz, and on this board would make every reading 8.51% high.)
+    RCAP2H = (65536-57600)/256; // 62.5 ms per interval at 11.0592 MHz
+    RCAP2L = (65536-57600)%256;
     TH2 = RCAP2H;
     TL2 = RCAP2L;
     TR2 = 1;
