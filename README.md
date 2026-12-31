@@ -4,7 +4,7 @@ A four-digit frequency counter built on an 8051-compatible microcontroller.
 The repository holds the complete project: C51 firmware, the Proteus circuit
 simulation, the Altium schematic, and the PCB layout.
 
-[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+[![License](https://img.shields.io/badge/License-AGPL--3.0--or--later-blue.svg)](LICENSE)
 [![Status](https://img.shields.io/badge/Status-Complete-success.svg)](#project-status)
 [![Firmware](https://img.shields.io/badge/Firmware-C51-informational.svg)](#documentation)
 [![MCU](https://img.shields.io/badge/MCU-STC89C52RC-orange.svg)](#documentation)
@@ -79,10 +79,15 @@ Complete. A finished embedded project covering firmware through PCB.
 
 Copyright 2025 Yixuan Huang
 
-Distributed under the [Apache License 2.0](LICENSE). The Keil, Proteus and Altium file
-formats are their vendors'; opening the design sources requires those tools.
+This project is open source under the [GNU Affero General Public License,
+version 3 or any later version](LICENSE). You may use, change, and share it.
+Whoever passes on a changed version, or lets others use one over a network, has
+to offer its source under the same license.
+
+The Keil, Proteus and Altium file formats are their vendors'; opening the design
+sources requires those tools.
 
 ## Contact
 
 - Website: [yixuanhuang.com](https://yixuanhuang.com)
-- Email: [yixnhuang@gmail.com](mailto:yixnhuang@gmail.com)
+- Email: [yixuan@yixuanhuang.com](mailto:yixuan@yixuanhuang.com)
